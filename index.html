@@ -557,6 +557,7 @@
       box-shadow: 0 12px 32px rgba(56,189,248,0.1);
     }
     .project-card:hover::before { transform: scaleX(1); }
+    .project-card-wide { grid-column: 1 / -1; }
 
     .project-name { font-weight: 700; font-size: 1rem; color: var(--text); margin-bottom: 0.2rem; }
     .project-period { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); margin-bottom: 0.75rem; }
@@ -569,6 +570,28 @@
     }
     .project-desc li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); font-size: 0.7rem; }
     .project-stack { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .project-link {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.4rem 1rem;
+      border-radius: 6px;
+      color: var(--bg);
+      background: var(--accent);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .project-link:hover { opacity: 0.85; transform: translateY(-2px); }
+    .tree-item .project-stack { margin-top: 0.6rem; }
+    .tree-item .project-link {
+      margin-top: 0.6rem;
+      padding: 0.15rem 0.5rem;
+      border: 1px solid rgba(56,189,248,0.3);
+      border-radius: 4px;
+      background: transparent;
+      color: var(--accent);
+    }
     .stack-tag {
       font-family: var(--mono);
       font-size: 0.7rem;
@@ -712,6 +735,8 @@
     @media (max-width: 700px) {
       .about-grid { grid-template-columns: 1fr; }
       .stats-row { grid-template-columns: repeat(3,1fr); }
+      .tree-item { grid-template-columns: 1fr; gap: 0.25rem; }
+      .tree-period { grid-row: 1; text-align: left; }
       .projects-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
       .nav-resume-btn { font-size: 0.72rem; padding: 0.3rem 0.7rem; }
@@ -955,6 +980,23 @@
 
         <div class="tree-item">
           <div>
+            <div class="tree-role"><span class="tree-dot">*</span>Fundamental — Agentic Investment Research</div>
+            <div class="tree-org" style="color:var(--accent);">ai/</div>
+            <ul class="tree-bullets">
+              <li>Built a research tool that lets users look up a company by name or describe the kinds of businesses they want to find.</li>
+              <li>Used Google ADK to coordinate nine AI agents. They review SEC filings, challenge investment assumptions, and investigate open questions in up to three rounds of research.</li>
+            </ul>
+            <div class="project-stack">
+              <span class="stack-tag">Python</span><span class="stack-tag">Google ADK</span>
+              <span class="stack-tag">Groq</span><span class="stack-tag">LiteLLM</span><span class="stack-tag">SEC EDGAR</span>
+            </div>
+            <a class="project-link" href="https://github.com/dheerkandi25/FundamentalAnalysisAgent" target="_blank" rel="noopener">GitHub (private)</a>
+          </div>
+          <div class="tree-period">Dec 2026</div>
+        </div>
+
+        <div class="tree-item">
+          <div>
             <div class="tree-role"><span class="tree-dot">*</span>AI Mock Interviewer</div>
             <div class="tree-org" style="color:var(--accent);">ai/</div>
             <ul class="tree-bullets">
@@ -1017,6 +1059,21 @@
   <h2 class="reveal reveal-delay-1">Featured Projects</h2>
 
   <div class="projects-grid">
+    <div class="project-card project-card-wide reveal reveal-delay-2">
+      <div class="project-name">Fundamental — Agentic Investment Research</div>
+      <div class="project-period">December 2026</div>
+      <ul class="project-desc">
+        <li>Built a research assistant with nine AI agents using Google ADK. A prompt like “Find U.S. manufacturers with low debt and growing cash flow” returns a shortlist and a report on each company.</li>
+        <li>Specialist agents analyze SEC filings to assess business quality, financial health, and valuation. A challenger tests the investment case, and the lead analyst can send open questions back to the researcher.</li>
+        <li>Designed an interactive dashboard where users can compare valuation scenarios, chart financial trends, and trace findings to the original filings.</li>
+      </ul>
+      <div class="project-stack">
+        <span class="stack-tag">Python</span><span class="stack-tag">Google ADK</span>
+        <span class="stack-tag">Groq</span><span class="stack-tag">LiteLLM</span><span class="stack-tag">SEC EDGAR</span>
+      </div>
+      <a class="project-link" href="https://github.com/dheerkandi25/FundamentalAnalysisAgent" target="_blank" rel="noopener">↗ GitHub (private)</a>
+    </div>
+
     <div class="project-card reveal reveal-delay-2">
       <div class="project-name">News Article Digest</div>
       <div class="project-period">Personalized RSS news digest</div>
@@ -1030,9 +1087,7 @@
         <span class="stack-tag">Hugging Face Transformers</span><span class="stack-tag">RSS</span>
         <span class="stack-tag">Nodemailer</span><span class="stack-tag">GitHub Actions</span>
       </div>
-      <div style="margin-top:1rem;">
-        <a href="https://github.com/dheerkandi25/News-article-digest" target="_blank" rel="noopener" style="font-family:var(--mono);font-size:0.78rem;color:var(--bg);background:var(--accent);padding:0.4rem 1rem;border-radius:6px;text-decoration:none;display:inline-block;transition:opacity 0.2s,transform 0.2s;" onmouseover="this.style.opacity='0.85';this.style.transform='translateY(-2px)'" onmouseout="this.style.opacity='1';this.style.transform='translateY(0)'">↗ View Source</a>
-      </div>
+      <a class="project-link" href="https://github.com/dheerkandi25/News-article-digest" target="_blank" rel="noopener">↗ View Source</a>
     </div>
 
     <div class="project-card reveal reveal-delay-2">
@@ -1062,9 +1117,7 @@
         <span class="stack-tag">React</span><span class="stack-tag">Node.js</span>
         <span class="stack-tag">PostgreSQL</span><span class="stack-tag">AI</span>
       </div>
-      <div style="margin-top:1rem;">
-        <a href="https://ai-mock-interview-eight-rho.vercel.app/" target="_blank" rel="noopener" style="font-family:var(--mono);font-size:0.78rem;color:var(--bg);background:var(--accent);padding:0.4rem 1rem;border-radius:6px;text-decoration:none;display:inline-block;transition:opacity 0.2s,transform 0.2s;" onmouseover="this.style.opacity='0.85';this.style.transform='translateY(-2px)'" onmouseout="this.style.opacity='1';this.style.transform='translateY(0)'">↗ View Project</a>
-      </div>
+      <a class="project-link" href="https://ai-mock-interview-eight-rho.vercel.app/" target="_blank" rel="noopener">↗ View Project</a>
     </div>
 
     <div class="project-card reveal reveal-delay-3">
@@ -1299,7 +1352,7 @@ const observer = new IntersectionObserver((entries) => {
       observer.unobserve(entry.target);
     }
   });
-}, { threshold: 0.12 });
+}, { rootMargin: '0px 0px -40px 0px' });
 
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
